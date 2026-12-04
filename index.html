@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KAP &amp; KAK Akreditasi Puskesmas Builder Pro v1.0 by Anwar Hidayat</title>
+    <title>KAP &amp; KAK Akreditasi Puskesmas Builder Pro v1.1 by Anwar Hidayat</title>
     <link rel="icon" type="image/x-icon" href="generator.ico">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css?v=1.0">
+    <link rel="stylesheet" href="style.css?v=1.1">
     <style id="dynamicPagePrintStyle">
         @page { size: 210mm 297mm; margin: 0; }
         @page portrait-page { size: 210mm 297mm; margin: 0; }
@@ -20,7 +20,7 @@
         <div class="brand">
             <i class="fa-solid fa-clipboard-list"></i>
             <div>
-                <span class="brand-title">KAP &amp; KAK Builder Pro v1.0 by Anwar Hidayat</span>
+                <span class="brand-title">KAP &amp; KAK Builder Pro v1.1 by Anwar Hidayat</span>
                 <span class="brand-sub">Generator Kerangka Acuan Program (KAP) &amp; Kegiatan (KAK) Akreditasi Puskesmas (Rezim PDCA/PDSA)</span>
             </div>
         </div>
@@ -44,12 +44,12 @@
                 <button type="button" class="paper-btn" data-size="f4" onclick="setPaperSize('f4')">F4</button>
             </div>
 
-            <!-- SWITCHER FONT & UKURAN -->
+            <!-- SWITCHER FONT & UKURAN (ARIAL, CALIBRI, TIMES NEW ROMAN) -->
             <div class="paper-switcher" role="group" aria-label="Pilih Jenis dan Ukuran Huruf">
                 <span class="switcher-label"><i class="fa-solid fa-font"></i></span>
                 <select id="selFontFamily" class="nav-font-select" onchange="setFontFamily(this.value)" title="Jenis Huruf Dokumen">
                     <option value="arial">Arial</option>
-                    <option value="bookman">Bookman Old Style</option>
+                    <option value="calibri">Calibri</option>
                     <option value="times">Times New Roman</option>
                 </select>
                 <button type="button" class="font-btn" data-font="10" onclick="setFontSize(10)">10</button>
@@ -146,7 +146,7 @@
                         <span><strong>Kaidah Rezim PDCA/PDSA:</strong> KAP &amp; KAK adalah dokumen perencanaan operasional terukur yang wajib menjawab secara tegas <strong>Mengapa (Why), Apa &amp; Output (What), Oleh Siapa (Who), Untuk Siapa &amp; Jumlah (Whom), Kapan &amp; Frekuensi (When), Dimana (Where), Bagaimana (How), serta Biaya/RAB (How Much)</strong>.</span>
                     </div>
 
-                    <!-- PRESET STRUKTUR AKREDITASI PUSKESMAS -->
+                    <!-- PRESET LENGKAP AKREDITASI PUSKESMAS (MENGUBAH JUDUL, RINGKASAN, ISI, JADWAL, RAB & LAMPIRAN) -->
                     <div class="preset-bar" id="kaPresetBar"></div>
 
                     <!-- 1. IDENTITAS DOKUMEN -->
@@ -232,7 +232,7 @@
 
                     <hr class="divider">
 
-                    <!-- 2. OPSI TATA LETAK & FORMAT PENOMORAN -->
+                    <!-- 2. OPSI TATA LETAK & FORMAT PENOMORAN (DEFAULT SEMUA TERCENTANG KECUALI PINDAH HALAMAN ANTAR BAGIAN) -->
                     <label class="section-label">Opsi Tata Letak, Halaman Depan &amp; Sistematika</label>
                     <div class="form-group">
                         <label>Gaya Penomoran Sistematika Akreditasi</label>
@@ -244,27 +244,27 @@
                     </div>
                     <div class="checkbox-stack">
                         <label class="check-option">
-                            <input type="checkbox" id="kaShowCover" onchange="getActiveKA().showCover=this.checked; updatePreview()">
-                            <span>Tampilkan Halaman Cover Resmi (Lazim untuk KAP)</span>
+                            <input type="checkbox" id="kaShowCover" checked onchange="getActiveKA().showCover=this.checked; updatePreview()">
+                            <span>Tampilkan Halaman Cover Resmi</span>
                         </label>
                         <label class="check-option">
-                            <input type="checkbox" id="kaShowKop" onchange="getActiveKA().showKop=this.checked; updatePreview()">
-                            <span>Tampilkan Kop Surat Resmi di Awal Naskah (Lazim untuk KAK)</span>
+                            <input type="checkbox" id="kaShowKop" checked onchange="getActiveKA().showKop=this.checked; updatePreview()">
+                            <span>Tampilkan Kop Surat Resmi di Awal Naskah (Di atas Ringkasan Eksekutif / Pendahuluan)</span>
                         </label>
                         <label class="check-option">
-                            <input type="checkbox" id="kaShowPengesahan" onchange="getActiveKA().showPengesahan=this.checked; updatePreview()">
+                            <input type="checkbox" id="kaShowPengesahan" checked onchange="getActiveKA().showPengesahan=this.checked; updatePreview()">
                             <span>Tampilkan Lembar Pengesahan Terpisah (Halaman Depan)</span>
                         </label>
                         <label class="check-option">
-                            <input type="checkbox" id="kaShowDaftarIsi" onchange="getActiveKA().showDaftarIsi=this.checked; updatePreview()">
+                            <input type="checkbox" id="kaShowDaftarIsi" checked onchange="getActiveKA().showDaftarIsi=this.checked; updatePreview()">
                             <span>Tampilkan Daftar Isi Otomatis (Multi-Halaman Anti-Terpotong)</span>
                         </label>
                         <label class="check-option">
-                            <input type="checkbox" id="kaShowRingkasan" onchange="getActiveKA().showRingkasan=this.checked; toggleKAExtraSections(); updatePreview()">
-                            <span>Tampilkan Matriks Ringkasan Eksekutif PDCA/PDSA (5W+1H+Volume+Biaya+Output)</span>
+                            <input type="checkbox" id="kaShowRingkasan" checked onchange="getActiveKA().showRingkasan=this.checked; toggleKAExtraSections(); updatePreview()">
+                            <span>Tampilkan Ringkasan Eksekutif PDCA/PDSA (Section/Halaman Terpisah sebelum Pendahuluan)</span>
                         </label>
                         <label class="check-option">
-                            <input type="checkbox" id="kaShowTtdAkhir" onchange="getActiveKA().showTtdAkhir=this.checked; updatePreview()">
+                            <input type="checkbox" id="kaShowTtdAkhir" checked onchange="getActiveKA().showTtdAkhir=this.checked; updatePreview()">
                             <span>Tampilkan Blok Tanda Tangan Sejajar di Akhir Naskah (Mengetahui Kapus &amp; PJ)</span>
                         </label>
                         <label class="check-option">
@@ -272,7 +272,7 @@
                             <span>Pindah Halaman/Section Otomatis Antar Bagian Utama</span>
                         </label>
                         <label class="check-option">
-                            <input type="checkbox" id="kaShowFooter" onchange="getActiveKA().showFooter=this.checked; updatePreview()">
+                            <input type="checkbox" id="kaShowFooter" checked onchange="getActiveKA().showFooter=this.checked; updatePreview()">
                             <span>Tampilkan Judul, Nomor Dokumen &amp; Nomor Halaman di Footer</span>
                         </label>
                     </div>
@@ -283,7 +283,7 @@
                         <div class="section-head-inline">
                             <label class="section-label"><i class="fa-solid fa-bullseye"></i> Ringkasan Eksekutif PDCA/PDSA (5W+1H+Biaya+Output)</label>
                         </div>
-                        <small class="help-text" style="margin-bottom:8px;">Matriks ringkasan perencanaan terukur sebelum uraian naratif agar surveior &amp; pelaksana langsung melihat kejelasan operasional.</small>
+                        <small class="help-text" style="margin-bottom:8px;">Ditampilkan sebagai section/halaman tersendiri di bawah Kop Surat (bila Kop aktif), terpisah halaman sebelum Bagian PENDAHULUAN.</small>
 
                         <div class="builder-item">
                             <div class="form-group">
@@ -336,7 +336,7 @@
                         </button>
                     </div>
                     <small class="help-text" style="margin-bottom:10px;">
-                        Orientasi (<strong>Portrait / Landscape</strong>) dapat diatur per Bagian maupun per Sub-Bagian. Tiap Bagian &amp; Sub-Bagian mendukung penambahan tabel interaktif, daftar bernomor (<code>1. </code>, <code>a. </code>, <code>- </code>), serta penempatan otomatis <strong>Matriks Jadwal</strong> dan <strong>Tabel RAB</strong> pada bagian yang sesuai.
+                        Orientasi (<strong>Portrait / Landscape</strong>) diatur per Bagian atau Sub-Bagian dan <strong>otomatis menyatu dengan seluruh tabelnya</strong> (termasuk Matriks Jadwal &amp; RAB) sehingga judul tidak pernah terpisah atau berbeda orientasi dari tabelnya.
                     </small>
                     <div id="kaSectionsContainer"></div>
 
@@ -348,8 +348,8 @@
                     </div>
                     <div class="checkbox-stack" style="margin-bottom:8px;">
                         <label class="check-option">
-                            <input type="checkbox" id="kaUseJadwalModule" onchange="getActiveKA().jadwalModule.enabled=this.checked; toggleKAExtraSections(); updatePreview()">
-                            <span>Aktifkan Matriks Jadwal Terstruktur (Otomatis disisipkan pada Bagian Jadwal)</span>
+                            <input type="checkbox" id="kaUseJadwalModule" checked onchange="getActiveKA().jadwalModule.enabled=this.checked; toggleKAExtraSections(); updatePreview()">
+                            <span>Aktifkan Matriks Jadwal Terstruktur (Menyatu pada Bagian Jadwal)</span>
                         </label>
                     </div>
                     <div id="kaJadwalModuleWrap">
@@ -363,13 +363,14 @@
                                     </select>
                                 </div>
                                 <div class="form-group">
-                                    <label>Orientasi Halaman Jadwal</label>
-                                    <select id="kaJadwalOrient" onchange="getActiveKA().jadwalModule.orientation=this.value; updatePreview()">
+                                    <label>Orientasi Bagian &amp; Tabel Jadwal</label>
+                                    <select id="kaJadwalOrient" onchange="setJadwalOrientation(this.value)">
                                         <option value="landscape">Landscape (Disarankan untuk 12 Bulan)</option>
                                         <option value="portrait">Portrait</option>
                                     </select>
                                 </div>
                             </div>
+                            <small class="help-text" style="margin-top:-4px; margin-bottom:7px;">Otomatis menyelaraskan orientasi judul Bagian Jadwal &amp; tabelnya agar menyatu di halaman yang sama.</small>
                             <div class="form-group">
                                 <label>Judul Tabel Jadwal Pelaksanaan</label>
                                 <input type="text" id="kaJadwalJudul" oninput="getActiveKA().jadwalModule.judul=this.value; updatePreview()">
@@ -389,16 +390,16 @@
                     </div>
                     <div class="checkbox-stack" style="margin-bottom:8px;">
                         <label class="check-option">
-                            <input type="checkbox" id="kaUseRabModule" onchange="getActiveKA().rabModule.enabled=this.checked; toggleKAExtraSections(); updatePreview()">
-                            <span>Aktifkan Tabel RAB Otomatis (Otomatis disisipkan pada Bagian Pembiayaan/Anggaran)</span>
+                            <input type="checkbox" id="kaUseRabModule" checked onchange="getActiveKA().rabModule.enabled=this.checked; toggleKAExtraSections(); updatePreview()">
+                            <span>Aktifkan Tabel RAB Otomatis (Menyatu pada Bagian Pembiayaan/Anggaran)</span>
                         </label>
                     </div>
                     <div id="kaRabModuleWrap">
                         <div class="builder-item">
                             <div class="form-row">
                                 <div class="form-group">
-                                    <label>Orientasi Halaman RAB</label>
-                                    <select id="kaRabOrient" onchange="getActiveKA().rabModule.orientation=this.value; updatePreview()">
+                                    <label>Orientasi Bagian &amp; Tabel RAB</label>
+                                    <select id="kaRabOrient" onchange="setRabOrientation(this.value)">
                                         <option value="landscape">Landscape</option>
                                         <option value="portrait">Portrait</option>
                                     </select>
@@ -408,6 +409,7 @@
                                     <input type="text" id="kaRabGrandTotalDisplay" readonly style="background:#ecfdf5; color:#065f46; font-weight:700;">
                                 </div>
                             </div>
+                            <small class="help-text" style="margin-top:-4px; margin-bottom:7px;">Otomatis menyelaraskan orientasi judul Bagian Pembiayaan/RAB &amp; tabelnya agar menyatu di halaman yang sama.</small>
                             <div class="form-group">
                                 <label>Judul Tabel RAB</label>
                                 <input type="text" id="kaRabJudul" oninput="getActiveKA().rabModule.judul=this.value; updatePreview()">
@@ -425,14 +427,14 @@
 
                     <hr class="divider">
 
-                    <!-- 7. MULTI-LAMPIRAN (INSTRUMEN MONEV, CHECKLIST PDSA, DLL.) -->
+                    <!-- 7. MULTI-LAMPIRAN (DEFAULT WAJIB: INDIKATOR KEBERHASILAN & INSTRUMEN MONEV) -->
                     <div class="section-head-inline" style="margin-bottom:6px;">
                         <label class="section-label"><i class="fa-solid fa-paperclip"></i> Lampiran Dokumen (Multi-Lampiran)</label>
                         <button type="button" class="btn btn-sm btn-primary" style="width:auto;" onclick="addKALampiran()">
                             <i class="fa-solid fa-plus-circle"></i> Tambah Lampiran
                         </button>
                     </div>
-                    <small class="help-text" style="margin-bottom:8px;">Cocok untuk Lampiran Instrumen Monitoring &amp; Evaluasi (PDSA), Indikator Output/Outcome, Matriks Peran Lintas Sektor, atau Daftar Tilik. Setiap lampiran memiliki pilihan orientasi <strong>Portrait / Landscape</strong> sendiri.</small>
+                    <small class="help-text" style="margin-bottom:8px;">Secara default memuat lampiran wajib <strong>INDIKATOR KEBERHASILAN DAN INSTRUMEN MONITORING EVALUASI</strong> (target program pada KAP &amp; target kegiatan pada KAK). Orientasi tiap lampiran menyatu dengan seluruh tabel di dalamnya.</small>
                     <div id="kaLampiransContainer"></div>
 
                     <button type="button" class="btn btn-success" onclick="printDocument()">
@@ -446,6 +448,6 @@
         <section class="preview-area" id="previewAreaContainer"></section>
     </main>
 
-    <script src="script.js?v=1.0"></script>
+    <script src="script.js?v=1.1"></script>
 </body>
 </html>
